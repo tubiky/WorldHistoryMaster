@@ -5,13 +5,17 @@ from content_a import CIVILIZATION, ANCIENT_EMPIRES, EAST_ASIA, WEST_SOUTH_ASIA
 from content_b import EUROPE, REVOLUTION, IMPERIALISM, CONTEMPORARY
 from content_c import CIVILIZATION_2, ANCIENT_EMPIRES_2, EAST_ASIA_2, WEST_SOUTH_ASIA_2
 from content_d import EUROPE_2, REVOLUTION_2, IMPERIALISM_2, CONTEMPORARY_2
+from content_e import CIVILIZATION_3, ANCIENT_EMPIRES_3, EAST_ASIA_3, WEST_SOUTH_ASIA_3
+from content_f import EUROPE_3, REVOLUTION_3, IMPERIALISM_3, CONTEMPORARY_3
 from quiz import QUIZ
 from quiz2 import QUIZ_2
+from quiz3 import QUIZ_3
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "WorldHistoryMaster", "Resources", "ContentData")
 # ID는 이 순서로 매겨진다. 이미 배포된 항목의 ID가 바뀌지 않도록 새 콘텐츠는 항상 뒤에 붙인다.
 ERAS = [CIVILIZATION, ANCIENT_EMPIRES, EAST_ASIA, WEST_SOUTH_ASIA, EUROPE, REVOLUTION, IMPERIALISM, CONTEMPORARY,
-        CIVILIZATION_2, ANCIENT_EMPIRES_2, EAST_ASIA_2, WEST_SOUTH_ASIA_2, EUROPE_2, REVOLUTION_2, IMPERIALISM_2, CONTEMPORARY_2]
+        CIVILIZATION_2, ANCIENT_EMPIRES_2, EAST_ASIA_2, WEST_SOUTH_ASIA_2, EUROPE_2, REVOLUTION_2, IMPERIALISM_2, CONTEMPORARY_2,
+        CIVILIZATION_3, ANCIENT_EMPIRES_3, EAST_ASIA_3, WEST_SOUTH_ASIA_3, EUROPE_3, REVOLUTION_3, IMPERIALISM_3, CONTEMPORARY_3]
 THEMES = {"국가 & 제국","정치 & 사건","전쟁","조약 & 외교","혁명 & 개혁","제도 & 사회","종교 & 사상","문화 & 예술","경제 & 교류","과학 & 기술","인물"}
 TYPES = {"mc": "multipleChoice", "ox": "ox", "fill": "fillBlank", "year": "yearGuess"}
 
@@ -33,7 +37,7 @@ for era, items in ERAS:
         next(c for c in contents if c["_key"] == key)["relatedContentIDs"] = rel
 
 quiz = []
-for i, (key, t, q, opts, ans, expl, diff) in enumerate(QUIZ + QUIZ_2, 1):
+for i, (key, t, q, opts, ans, expl, diff) in enumerate(QUIZ + QUIZ_2 + QUIZ_3, 1):
     assert key in ids, key
     assert diff in ("easy", "medium", "hard")
     if t in ("mc", "fill"):
